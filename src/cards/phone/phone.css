@@ -1,0 +1,1018 @@
+/*
+ * Phone OS. Laid out in the phone's own 402x874 pixels; the scene scales it with a matrix.
+ */
+#phone-open-button,
+#phone-os {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 402px;
+  height: 874px;
+  transform-origin: 0 0;
+}
+
+/* Sits over the held glass; its transform puts it off-screen until the scene places it */
+#phone-open-button {
+  transform: translate(-200vw, 0);
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 52px;
+  outline: none;
+  transition: box-shadow 160ms ease;
+}
+
+#phone-open-button[aria-expanded='false']:hover,
+#phone-open-button:focus-visible {
+  box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.85);
+}
+
+.pos-open-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -40px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font: 600 32px/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+
+#phone-os {
+  --pos-blue: #0066e0;
+  --pos-text: #101014;
+  --pos-muted: #5c5c66;
+  --pos-line: rgba(60, 60, 67, 0.16);
+  --pos-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  visibility: hidden;
+  outline: none;
+  color: var(--pos-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display',
+    'Segoe UI', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+#phone-os[inert] {
+  pointer-events: none;
+}
+
+#phone-os:not([inert]) {
+  pointer-events: auto;
+}
+
+/* Bezel and metal edge, the same 12px border as the 3D model */
+#phone-os::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 64px;
+  background: #050507;
+  box-shadow:
+    inset 0 0 0 2.5px #c9ccd3,
+    inset 0 0 0 4px #50535b,
+    0 30px 80px rgba(0, 0, 0, 0.42);
+}
+
+#phone-os :is(button, a, input, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+#phone-os :is(button, a) {
+  cursor: pointer;
+}
+
+#phone-os :is(button, a, input, textarea):focus-visible {
+  outline: 3px solid var(--pos-blue);
+  outline-offset: 3px;
+}
+
+#phone-os svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+.pos-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 52px;
+  background: #000;
+}
+
+.pos-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Home screen */
+.pos-home {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  transition:
+    scale 460ms var(--pos-spring),
+    opacity 300ms ease;
+}
+
+.pos-home[data-behind] {
+  scale: 0.9;
+  opacity: 0.4;
+}
+
+.pos-glass {
+  position: absolute;
+  border-radius: 30px;
+  /* Dark tint keeps white text readable over the brightest wallpaper folds */
+  background: linear-gradient(140deg, rgba(60, 46, 66, 0.26), rgba(24, 14, 30, 0.36) 60%);
+  backdrop-filter: blur(24px) saturate(1.5);
+  /* Lit rim: bright where light enters (top left), a softer return on the far edge */
+  box-shadow:
+    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.62),
+    inset -1.5px -1.5px 1px rgba(255, 255, 255, 0.3),
+    inset 0 0 18px rgba(255, 255, 255, 0.12),
+    0 12px 34px rgba(0, 0, 0, 0.2);
+}
+
+.pos-dock {
+  border-radius: 38px;
+}
+
+.pos-clock,
+.pos-contact {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.pos-clock strong {
+  font-size: 60px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  margin-left: -2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-contact {
+  align-items: flex-start;
+  text-align: left;
+  transition: scale 240ms var(--pos-spring);
+}
+
+#phone-os .pos-contact svg {
+  width: 30px;
+  height: 30px;
+}
+
+.pos-contact strong {
+  margin-top: auto;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.pos-contact span {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pos-launcher {
+  position: absolute;
+}
+
+.pos-contact:active {
+  scale: 0.96;
+}
+
+.pos-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  color: #fff;
+  box-shadow:
+    inset 1px 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset -1px -1px 1px rgba(255, 255, 255, 0.18);
+  transition:
+    scale 240ms var(--pos-spring),
+    filter 160ms ease;
+}
+
+#phone-os .pos-icon svg {
+  width: 52%;
+  height: 52%;
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+
+#phone-os .pos-icon svg[data-stroke] {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.pos-launcher:hover .pos-icon {
+  scale: 1.06;
+}
+
+.pos-launcher:active .pos-icon {
+  scale: 0.92;
+  filter: brightness(0.75);
+}
+
+.pos-launcher-label {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Status bar and home bar */
+.pos-status {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  padding: 0 32px 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: color 240ms ease;
+}
+
+.pos-island {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  z-index: 3;
+  width: 112px;
+  height: 33px;
+  translate: -50% 0;
+  border-radius: 17px;
+  background: #000;
+  pointer-events: none;
+}
+
+.pos-status[data-dark] {
+  color: var(--pos-text);
+}
+
+.pos-status span {
+  display: flex;
+  gap: 6px;
+}
+
+.pos-status svg {
+  width: 21px !important;
+  height: 21px !important;
+}
+
+.pos-homebar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 240px;
+  height: 32px;
+  translate: -50% 0;
+  touch-action: none;
+}
+
+.pos-homebar::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  width: 140px;
+  height: 5px;
+  translate: -50% 0;
+  border-radius: 9px;
+  background: var(--pos-text);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: width 200ms var(--pos-spring);
+}
+
+.pos-homebar:hover::before {
+  width: 164px;
+}
+
+/* App window */
+/* Pages scroll under a soft edge, so the status bar always has a clean background */
+.pos-window::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 108px;
+  background: linear-gradient(var(--pos-bg) 88%, transparent);
+  pointer-events: none;
+}
+
+.pos-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 52px;
+  --pos-bg: #f2f2f7;
+  background: var(--pos-bg);
+  transform-origin: 0 0;
+  outline: none;
+}
+
+.pos-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: posSplashOut 260ms ease 60ms both;
+}
+
+.pos-splash[data-closing] {
+  animation: posSplashIn 200ms ease 60ms both;
+}
+
+.pos-splash .pos-icon {
+  width: 402px;
+}
+
+@keyframes posSplashOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes posSplashIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Back to the home screen, in the same place in every app */
+.pos-back {
+  position: absolute;
+  top: 56px;
+  left: 14px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 18px 0 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(20, 20, 40, 0.14);
+  font-weight: 600 !important;
+  transition: scale 200ms var(--pos-spring);
+}
+
+.pos-back:hover {
+  background: #f7f7fa;
+}
+
+.pos-back:active {
+  scale: 0.96;
+}
+
+/* An open photo has its own back button in that spot */
+.pos-window:has(.pos-viewer) > .pos-back {
+  visibility: hidden;
+}
+
+.pos-page {
+  height: 100%;
+  overflow-y: auto;
+  padding: 112px 22px 48px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.35) transparent;
+}
+
+#phone-os h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+#phone-os h2 {
+  margin: 26px 0 10px;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.pos-page p {
+  max-width: 62ch;
+}
+
+.pos-lead {
+  color: var(--pos-muted);
+}
+
+.pos-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(118, 118, 128, 0.16);
+  font-weight: 600 !important;
+  white-space: nowrap;
+  transition:
+    scale 200ms var(--pos-spring),
+    background-color 120ms ease;
+}
+
+.pos-button:hover {
+  background: rgba(118, 118, 128, 0.26);
+}
+
+.pos-button:active,
+.pos-send:active {
+  scale: 0.96;
+}
+
+#phone-os .pos-primary {
+  background: var(--pos-blue);
+  color: #fff;
+}
+
+#phone-os .pos-primary:hover {
+  background: #0054ba;
+}
+
+/* Grouped list */
+.pos-group {
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+}
+
+.pos-group > * {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 18px;
+  text-align: left;
+}
+
+.pos-group > * + *::before {
+  content: '';
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  background: var(--pos-line);
+}
+
+.pos-group > button {
+  transition: background-color 120ms ease;
+}
+
+.pos-group > button:hover {
+  background: #f7f7fa;
+}
+
+.pos-group > button:active {
+  background: #e5e5ea;
+}
+
+.pos-group > button:focus-visible {
+  outline-offset: -4px !important;
+  border-radius: 26px;
+}
+
+/* People */
+.pos-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(#a7adba, #757b89);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* Social profiles */
+.pos-window:has(.pos-social) {
+  --pos-bg: #fff;
+}
+
+.pos-banner {
+  height: 124px;
+  margin: 0 -22px;
+}
+
+.pos-profile-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: -46px 0 12px;
+}
+
+.pos-profile-head .pos-avatar {
+  width: 96px;
+  height: 96px;
+  font-size: 36px;
+  box-shadow: 0 0 0 5px #fff;
+}
+
+#phone-os .pos-social h1 {
+  font-size: 27px;
+}
+
+.pos-bio {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pos-note {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff4d6;
+}
+
+#phone-os .pos-follow {
+  background: var(--pos-text);
+  color: #fff;
+}
+
+#phone-os .pos-follow:hover {
+  background: #34343c;
+}
+
+/* Live page of the service */
+.pos-live {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pos-embed {
+  position: relative;
+  flex: none;
+  height: 560px;
+  margin-top: 20px;
+}
+
+.pos-embed[data-app='instagram'],
+.pos-embed[data-app='tiktok'] {
+  height: 436px;
+  margin: 0 -22px;
+}
+
+.pos-embed[data-app='youtube'] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.pos-embed > p {
+  position: absolute;
+  inset: 0;
+  padding: 40px 22px;
+  color: var(--pos-muted);
+  text-align: center;
+}
+
+.pos-embed iframe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* GitHub */
+.pos-github-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pos-github-head img {
+  flex: none;
+  border-radius: 50%;
+}
+
+.pos-github-head div,
+.pos-repo > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pos-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 14px 0 18px;
+  color: var(--pos-muted);
+}
+
+.pos-stats strong {
+  color: var(--pos-text);
+}
+
+.pos-github > .pos-follow {
+  width: 100%;
+}
+
+.pos-repo {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid var(--pos-line);
+}
+
+.pos-repo:hover strong {
+  text-decoration: underline;
+}
+
+.pos-repo-about {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+}
+
+.pos-repo .pos-lead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+/* Website */
+.pos-browser {
+  height: 100%;
+  background: #fff;
+}
+
+.pos-address {
+  display: flex;
+  gap: 8px;
+  padding: 108px 16px 12px;
+  background: #f2f2f7;
+}
+
+.pos-address > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(20, 20, 40, 0.08);
+}
+
+.pos-site {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 48px 22px;
+}
+
+#phone-os .pos-site h1 {
+  font-size: 52px;
+  letter-spacing: -0.04em;
+}
+
+.pos-site p {
+  max-width: 56ch;
+}
+
+.pos-site .pos-lead {
+  font-size: 20px;
+}
+
+/* Mail */
+.pos-mail {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-mail header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pos-send {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--pos-blue);
+  color: #fff !important;
+  transition:
+    scale 200ms var(--pos-spring),
+    background-color 160ms ease;
+}
+
+.pos-send:disabled {
+  background: #c9c9d1;
+  cursor: default !important;
+}
+
+.pos-send svg {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.pos-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--pos-line);
+}
+
+.pos-field > span:first-child {
+  color: var(--pos-muted);
+}
+
+.pos-field input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  outline: none !important;
+}
+
+.pos-field:focus-within {
+  border-color: var(--pos-blue);
+}
+
+.pos-chip {
+  min-width: 0;
+  margin-right: auto;
+  padding: 4px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: #dfeaff;
+  color: #00489c;
+}
+
+.pos-mail textarea {
+  flex: 1;
+  padding: 20px 0;
+  resize: none;
+  outline: none !important;
+}
+
+.pos-mail textarea::placeholder {
+  color: var(--pos-muted);
+}
+
+.pos-mail-other {
+  align-self: center;
+  padding: 10px;
+  color: var(--pos-blue) !important;
+}
+
+.pos-mail [role='status'] {
+  min-height: 28px;
+  color: var(--pos-muted);
+}
+
+/* Music */
+.pos-music {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pos-music h1 + p {
+  margin-top: -16px;
+}
+
+.pos-music iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 24px;
+  background: #1f1f24;
+}
+
+/* Record sleeve shown when the link is a profile, which Spotify can't embed */
+.pos-record {
+  position: relative;
+  flex: none;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 34px;
+  background: radial-gradient(120% 120% at 90% 0%, #ff7a4d, #e60012 45%, #4a0716);
+  box-shadow: 0 18px 40px rgba(74, 7, 22, 0.28);
+}
+
+.pos-record span {
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #e9e2d6 0 5%, #e60012 5.4% 19%, transparent 19.4%),
+    conic-gradient(from 40deg, transparent 0 8%, rgba(255, 255, 255, 0.2) 12%, transparent 18% 50%, rgba(255, 255, 255, 0.2) 62%, transparent 70%),
+    repeating-radial-gradient(circle, #17171b 0 3px, #0c0c0f 3.5px 6px);
+  animation: posSpin 6s linear infinite;
+}
+
+@keyframes posSpin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+#phone-os .pos-spotify {
+  min-height: 52px;
+  background: #1ed760;
+  color: #08130b;
+}
+
+.pos-center {
+  align-self: center;
+}
+
+/* Photos */
+.pos-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  margin: 16px -22px 0;
+}
+
+.pos-photo-grid button {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #dcdce2;
+}
+
+#phone-os .pos-photo-grid button:focus-visible {
+  outline-offset: -4px;
+}
+
+.pos-photo-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 300ms var(--pos-spring);
+}
+
+.pos-photo-grid button:hover img {
+  scale: 1.05;
+}
+
+.pos-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pos-viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  background: #f2f2f7;
+}
+
+.pos-viewer > img {
+  max-width: 100%;
+  max-height: 610px;
+  animation: posPhotoIn 280ms var(--pos-spring);
+}
+
+@keyframes posPhotoIn {
+  from {
+    scale: 0.92;
+    opacity: 0;
+  }
+}
+
+.pos-viewer-close,
+.pos-viewer-nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 18px rgba(20, 20, 40, 0.12);
+}
+
+.pos-viewer-close {
+  top: 56px;
+  left: 14px;
+  min-height: 44px;
+  padding: 0 18px 0 10px;
+  font-weight: 600 !important;
+}
+
+.pos-viewer-nav {
+  bottom: 48px;
+}
+
+.pos-viewer-nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+/* Settings */
+.pos-wallpapers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.pos-wallpapers button {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.pos-wallpapers .pos-wallpaper {
+  position: static;
+  height: auto;
+  border-radius: 18px;
+  transition: box-shadow 160ms ease;
+}
+
+.pos-wallpapers [aria-pressed='true'] .pos-wallpaper {
+  box-shadow:
+    0 0 0 3px #f2f2f7,
+    0 0 0 6px var(--pos-blue);
+}
+
+.pos-switch {
+  position: relative;
+  width: 68px;
+  height: 36px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: #c4c4cc;
+  transition: background-color 220ms ease;
+}
+
+.pos-switch::before {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 40px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: translate 260ms var(--pos-spring);
+}
+
+[aria-checked='true'] .pos-switch {
+  background: #28a745;
+}
+
+[aria-checked='true'] .pos-switch::before {
+  translate: 22px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #phone-os *,
+  #phone-os *::before {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

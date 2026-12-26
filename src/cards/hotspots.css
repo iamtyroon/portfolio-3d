@@ -1,0 +1,159 @@
+/* The home view: who he is and his five sections, lettered straight onto the scene, and the names of the hotspots. */
+.hs-index {
+  position: fixed;
+  left: clamp(24px, 4vw, 72px);
+  bottom: clamp(24px, 6vh, 64px);
+  z-index: 25;
+  color: var(--color-ink);
+  pointer-events: none;
+  animation: hsAppear 900ms ease both;
+}
+
+@keyframes hsAppear {
+  from {
+    opacity: 0;
+  }
+}
+
+.hs-index h1 {
+  max-width: 9ch;
+  font-stretch: 68%;
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  word-spacing: 0.12em;
+  line-height: 0.95;
+}
+
+.hs-index p {
+  max-width: 24ch;
+  margin: 10px 0 18px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.hs-index button {
+  position: relative;
+  display: block;
+  padding: 5px 12px 5px 0;
+  font-stretch: 72%;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* A stroke of red ink that pushes the word along */
+.hs-index button::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 16px;
+  height: 4px;
+  margin: -2px 7px 0 0;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.hs-index button.is-on {
+  transform: translateX(23px);
+}
+
+.hs-index button.is-on::before {
+  transform: none;
+}
+
+.hs-index button:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 1px;
+}
+
+.hs-markers {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* A point the scene moves. The pulse is drawn on his body; this is only its name. */
+.hs-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+
+/* Stands in for the real cursor while a hotspot pulls at it; the tip is its corner */
+.hs-cursor {
+  position: absolute;
+  top: -1.5px;
+  left: -1.5px;
+  visibility: hidden;
+  overflow: visible;
+  fill: var(--color-paper);
+  stroke: var(--color-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* A finger has no hover to be caught by, so it gets something to land on */
+@media (pointer: coarse) {
+  .hs-marker::before {
+    content: '';
+    position: absolute;
+    inset: -26px;
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+}
+
+.hs-label {
+  position: absolute;
+  left: 24px;
+  top: -62px;
+  padding: 0.2em 0.9em 0.28em 0.75em;
+  font-stretch: 68%;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--color-paper);
+  background: var(--color-ink);
+  clip-path: polygon(0 14%, 97% 0, 100% 84%, 3% 100%);
+  rotate: -3deg;
+  opacity: 0;
+  transform: translateX(-10px) scaleX(0.3);
+  transform-origin: 0 50%;
+  transition:
+    transform 130ms cubic-bezier(0.2, 0.9, 0.2, 1),
+    opacity 80ms ease;
+  pointer-events: none;
+}
+
+.hs-marker.is-on .hs-label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-index {
+    animation: none;
+  }
+
+  .hs-label,
+  .hs-index button,
+  .hs-index button::before {
+    transition: none;
+  }
+}
